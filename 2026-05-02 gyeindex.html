@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鏡虛錄 目次</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1a1410;
+    --ink-light: #3d2f22;
+    --paper: #f5f0e8;
+    --paper-dark: #ede6d6;
+    --accent: #2d5a5a;
+    --accent-light: #4a8a8a;
+    --gold: #8b6914;
+    --gold-light: #c9a84c;
+    --divider: #c8b89a;
+    --hover-bg: #e8dfc8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(139, 105, 20, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(45, 90, 90, 0.04) 0%, transparent 50%);
+    font-family: 'Noto Serif KR', 'Noto Serif SC', serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 120px 20px 60px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: left;
+    margin-bottom: 0;
+    position: relative;
+    padding: 48px 0 52px 0;
+    border-top: 1px solid var(--divider);
+  }
+
+  .title-hanja {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  .title-muje {
+    font-size: 0.667em;
+  }
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  .title-ko {
+    display: none;
+  }
+
+  /* Section (accordion item) */
+  .section {
+    border: none;
+  }
+
+  .section.open {
+    border: none;
+  }
+
+  /* Section header button */
+  .section-header {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 48px 0 52px 0;
+    text-align: left;
+    transition: color 0.2s ease;
+    border-top: 1px solid var(--divider);
+    position: relative;
+  }
+
+  .section-header:hover .section-hanja {
+    color: #1a3d3d;
+  }
+
+  .section-header:hover .section-num {
+    color: #6b4e0e;
+  }
+
+  .section-header:hover .section-ko {
+    opacity: 1;
+    color: var(--ink);
+  }
+
+  .section-num {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    min-width: 28px;
+    padding-top: 5px;
+  }
+
+  .section-hanja {
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+
+  .section-ko {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+    margin-top: 7px;
+    font-weight: 400;
+  }
+
+  .section-title-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .chevron {
+    display: none;
+  }
+
+  /* Sub-items */
+  .section-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+  }
+
+  .section.open .section-body {
+    max-height: 1200px;
+  }
+
+  .item-list {
+    list-style: none;
+    padding: 8px 0 12px 0;
+  }
+
+  .item-list li {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .section.open .item-list li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section.open .item-list li:nth-child(1)  { transition-delay: 0.04s; }
+  .section.open .item-list li:nth-child(2)  { transition-delay: 0.08s; }
+  .section.open .item-list li:nth-child(3)  { transition-delay: 0.12s; }
+  .section.open .item-list li:nth-child(4)  { transition-delay: 0.16s; }
+  .section.open .item-list li:nth-child(5)  { transition-delay: 0.20s; }
+  .section.open .item-list li:nth-child(6)  { transition-delay: 0.24s; }
+  .section.open .item-list li:nth-child(7)  { transition-delay: 0.28s; }
+  .section.open .item-list li:nth-child(8)  { transition-delay: 0.32s; }
+  .section.open .item-list li:nth-child(9)  { transition-delay: 0.36s; }
+  .section.open .item-list li:nth-child(10) { transition-delay: 0.40s; }
+  .section.open .item-list li:nth-child(11) { transition-delay: 0.44s; }
+
+  .item-link {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 0 11px 44px;
+    text-decoration: none;
+    color: var(--ink-light);
+    font-size: 0.963rem;
+    letter-spacing: 0.04em;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 1px solid rgba(200, 184, 154, 0.3);
+    font-weight: 300;
+  }
+
+  .item-link:last-child {
+    border-bottom: none;
+  }
+
+  .item-link:hover {
+    color: var(--accent);
+    background: rgba(45, 90, 90, 0.05);
+  }
+
+  .item-code {
+    font-size: 0.68rem;
+    color: #7a5a1a;
+    letter-spacing: 0.05em;
+    font-family: 'Courier New', monospace;
+    opacity: 1;
+    flex-shrink: 0;
+  }
+
+  .item-ko {
+    flex: 1;
+  }
+
+  .item-hanja {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.813rem;
+    opacity: 0.55;
+    letter-spacing: 0.05em;
+  }
+
+
+  .header-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .btn-all {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 6px 14px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    transition: opacity 0.2s, background 0.2s, color 0.2s;
+    margin-bottom: 4px;
+  }
+
+  .btn-all:hover {
+    opacity: 1;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .btn-all.active {
+    opacity: 1;
+    background: var(--accent);
+    color: var(--paper);
+  }
+  /* Footer decoration */
+  .footer-deco {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--gold);
+    opacity: 0.4;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.3em;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="title-hanja">鏡虛錄 <span class="title-muje">目次</span></div>
+      <button class="btn-all" id="btnAll" onclick="toggleAll()">전체 보기</button>
+    </div>
+    <div class="title-sub">— 경허록 목차 —</div>
+  </div>
+
+  <!-- 01 上堂 -->
+  <div class="section" id="sec-01">
+    <button class="section-header" onclick="toggle('sec-01')">
+      <span class="section-num">01</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">上堂</span>
+        <span class="section-ko">— 상당</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li>
+          <a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/02-시중/01-상당/01-001-해인사-결제" target="_blank">
+            <span class="item-code">01-001-0000</span>
+            <span class="item-ko">해인사 결제</span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/02-시중/01-상당/01-002-해인사-해제" target="_blank">
+            <span class="item-code">01-002-0000</span>
+            <span class="item-ko">해인사 해제</span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/02-시중/01-상당/01-003-정혜사" target="_blank">
+            <span class="item-code">01-003-0000</span>
+            <span class="item-ko">정혜사</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 02 示衆 -->
+  <div class="section" id="sec-02">
+    <button class="section-header" onclick="toggle('sec-02')">
+      <span class="section-num">02</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">示衆</span>
+        <span class="section-ko">— 시중</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li>
+          <a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/02-시중/02001-참선법" target="_blank">
+            <span class="item-code">02-001-0000</span>
+            <span class="item-ko">참선법 <span class="item-hanja">參禪法</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/02-시중/02002-일진화" target="_blank">
+            <span class="item-code">02-002-0000</span>
+            <span class="item-ko">일진화 <span class="item-hanja">一塵話</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/02-시중/02003-니우후" target="_blank">
+            <span class="item-code">02-003-0000</span>
+            <span class="item-ko">니우후 <span class="item-hanja">泥牛吼</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 03 示人 -->
+  <div class="section" id="sec-03">
+    <button class="section-header" onclick="toggle('sec-03')">
+      <span class="section-num">03</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">示人</span>
+        <span class="section-ko">— 시인</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li>
+          <a class="item-link" href="#03-001-0000">
+            <span class="item-code">03-001-0000</span>
+            <span class="item-ko">등암 화상에게 주다 <span class="item-hanja">與藤菴和尙</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="#03-002-0000">
+            <span class="item-code">03-002-0000</span>
+            <span class="item-ko">승화 상인에게 주다 <span class="item-hanja">贈承華上人</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="#03-003-0000">
+            <span class="item-code">03-003-0000</span>
+            <span class="item-ko">법계당에게 보이다 <span class="item-hanja">示法界堂</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="#03-004-0000">
+            <span class="item-code">03-004-0000</span>
+            <span class="item-ko">무이당에게 부쳐 주다 <span class="item-hanja">寄贈無二堂</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="#03-005-0000">
+            <span class="item-code">03-005-0000</span>
+            <span class="item-ko">13세 동자 경석에게 보이다 <span class="item-hanja">示慶奭十三歲童子</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="item-link" href="#03-006-0000">
+            <span class="item-code">03-006-0000</span>
+            <span class="item-ko">작별하면서 어떤 사람에게 보이다 <span class="item-hanja">臨別示人</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- 04 對機 -->
+  <div class="section" id="sec-04">
+    <button class="section-header" onclick="toggle('sec-04')">
+      <span class="section-num">04</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">對機</span>
+        <span class="section-ko">— 대기</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="#04-001-0000"><span class="item-code">04-001-0000</span><span class="item-ko">해인사 조실로 주석할 때 법어 5칙 <span class="item-hanja">海印寺祖室時法語 五則</span></span></a></li>
+        <li><a class="item-link" href="#04-002-0000"><span class="item-code">04-002-0000</span><span class="item-ko">중원 수좌와의 문답 <span class="item-hanja">與重遠禪和問答</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 05 書狀 -->
+  <div class="section" id="sec-05">
+    <button class="section-header" onclick="toggle('sec-05')">
+      <span class="section-num">05</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">書狀</span>
+        <span class="section-ko">— 서장</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/05-서장/05001-여자암거사" target="_blank"><span class="item-code">05-001-0000</span><span class="item-ko">자암거사에게 보낸 편지 <span class="item-hanja">與慈庵居士</span></span></a></li>
+        <li><a class="item-link" href="#05-002-0000"><span class="item-code">05-002-0000</span><span class="item-ko">장 상사와 김석두에게 보낸 편지 <span class="item-hanja">與張上舍金石頭</span></span></a></li>
+        <li><a class="item-link" href="#05-003-0000"><span class="item-code">05-003-0000</span><span class="item-ko">김 석사와 장 상사에게 보낸 편지 <span class="item-hanja">與金碩士張上舍</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 06 歌頌 -->
+  <div class="section" id="sec-06">
+    <button class="section-header" onclick="toggle('sec-06')">
+      <span class="section-num">06</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">歌頌</span>
+        <span class="section-ko">— 가송</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/06-가송/06001-오도가와-오도송" target="_blank"><span class="item-code">06-001-0000</span><span class="item-ko">오도가와 오도송 <span class="item-hanja">悟道歌 · 悟道頌</span></span></a></li>
+        <li><a class="item-link" href="#06-002-0000"><span class="item-code">06-002-0000</span><span class="item-ko">심우송 1 <span class="item-hanja">尋牛頌</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/06-가송/06003-심우송2" target="_blank"><span class="item-code">06-003-0000</span><span class="item-ko">심우송 2 <span class="item-hanja">尋牛頌</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/06-가송/06004-심우도에-쓰다書尋牛圖" target="_blank"><span class="item-code">06-004-0000</span><span class="item-ko">심우도에 쓰다 <span class="item-hanja">書尋牛圖</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/06-가송/06005-서금봉당팔첩병" target="_blank"><span class="item-code">06-005-0000</span><span class="item-ko">금봉당의 팔첩 병풍에 쓰다 <span class="item-hanja">書錦峰堂八帖屛</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 07 詩偈 -->
+  <div class="section" id="sec-07">
+    <button class="section-header" onclick="toggle('sec-07')">
+      <span class="section-num">07</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">詩偈</span>
+        <span class="section-ko">— 시게</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="#07-001-0000"><span class="item-code">07-001-0000</span><span class="item-ko">물외잡영 <span class="item-hanja">物外雜咏</span></span></a></li>
+        <li><a class="item-link" href="#07-002-0000"><span class="item-code">07-002-0000</span><span class="item-ko">산중 생활 12시 <span class="item-hanja">山居十二時</span></span></a></li>
+        <li><a class="item-link" href="#07-003-0000"><span class="item-code">07-003-0000</span><span class="item-ko">오언절구 002 <span class="item-hanja">五言絶句</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/07-시게" target="_blank"><span class="item-code">07-004-0000</span><span class="item-ko">칠언절구 <span class="item-hanja">七言絶句</span></span></a></li>
+        <li><a class="item-link" href="#07-005-0000"><span class="item-code">07-005-0000</span><span class="item-ko">오언율시 <span class="item-hanja">五言律詩</span></span></a></li>
+        <li><a class="item-link" href="#07-006-0000"><span class="item-code">07-006-0000</span><span class="item-ko">육언절구 <span class="item-hanja">六言絶句</span></span></a></li>
+        <li><a class="item-link" href="#07-007-0000"><span class="item-code">07-007-0000</span><span class="item-ko">산구 <span class="item-hanja">散句</span></span></a></li>
+        <li><a class="item-link" href="#07-008-0000"><span class="item-code">07-008-0000</span><span class="item-ko">전법게 <span class="item-hanja">傳法偈</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 08 影讚 -->
+  <div class="section" id="sec-08">
+    <button class="section-header" onclick="toggle('sec-08')">
+      <span class="section-num">08</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">影讚</span>
+        <span class="section-ko">— 영찬</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08001-0000-대각등계금봉당상문지진" target="_blank"><span class="item-code">08-001-0000</span><span class="item-ko">대각등계 금봉당 상문의 진영 <span class="item-hanja">大覺登階金峰堂尙文之眞</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08002-동곡당대선사지진" target="_blank"><span class="item-code">08-002-0000</span><span class="item-ko">동곡당 대선사의 진영 <span class="item-hanja">東谷堂大禪師之眞</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08003-금우화상영찬" target="_blank"><span class="item-code">08-003-0000</span><span class="item-ko">금우 화상 영찬 <span class="item-hanja">錦雨和尙影贊</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08004-인봉화상영찬" target="_blank"><span class="item-code">08-004-0000</span><span class="item-ko">인봉 화상 영찬 <span class="item-hanja">茵峰和尙影贊</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08005-대연화상영찬" target="_blank"><span class="item-code">08-005-0000</span><span class="item-ko">대연 화상 영찬 <span class="item-hanja">大淵和尙影贊</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08006-귀암화상영찬" target="_blank"><span class="item-code">08-006-0000</span><span class="item-ko">귀암 화상 영찬 <span class="item-hanja">歸庵和尙影贊</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08007-고암화상영찬" target="_blank"><span class="item-code">08-007-0000</span><span class="item-ko">고암 화상 영찬 <span class="item-hanja">古庵和尙影贊</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/08-영찬/08008-용은당화상진영찬" target="_blank"><span class="item-code">08-008-0000</span><span class="item-ko">용은당 화상 진영찬 <span class="item-hanja">龍隱堂和尙眞影贊</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 09 文 -->
+  <div class="section" id="sec-09">
+    <button class="section-header" onclick="toggle('sec-09')">
+      <span class="section-num">09</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">文</span>
+        <span class="section-ko">— 문</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="#G09-001-0000"><span class="item-code">G09-001-0000</span><span class="item-ko">화엄사 상원암에 다시 선실을 설치하고 완전한 규례를 정하는 글 <span class="item-hanja">華嚴寺上院庵復設禪室定 完規文</span></span></a></li>
+        <li><a class="item-link" href="#G09-002-0000"><span class="item-code">G09-002-0000</span><span class="item-ko">함께 정혜를 닦아 함께 도솔천에 나서 함께 불과를 이루는 계사를 결성하는 글 <span class="item-hanja">結同修定慧 同生兜率同成佛果稧社文</span></span></a></li>
+        <li><a class="item-link" href="#G09-003-0000"><span class="item-code">G09-003-0000</span><span class="item-ko">합천군 가야산 해인사 수선사 창건에 대한 기문 <span class="item-hanja">陜川郡伽倻山海印寺修禪社創建記</span></span></a></li>
+        <li><a class="item-link" href="#G09-004-0000"><span class="item-code">G09-004-0000</span><span class="item-ko">동래군 금정산 범어사 계명암에 선원을 창설한 데 대한 기문 <span class="item-hanja">東萊郡金井山梵魚寺鷄鳴庵創 設禪社記</span></span></a></li>
+        <li><a class="item-link" href="#G09-005-0000"><span class="item-code">G09-005-0000</span><span class="item-ko">범어사 금강암에 칠성각을 창건한 데 대한 기문 <span class="item-hanja">梵魚寺金剛庵七星閣創建記</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/09-문/09-014-범어사-계명암-창건기" target="_blank"><span class="item-code">G09-006-0000</span><span class="item-ko">범어사 계명암 창건에 대한 기문 <span class="item-hanja">梵魚寺鷄鳴庵創建記</span></span></a></li>
+        <li><a class="item-link" href="#G09-007-0000"><span class="item-code">G09-007-0000</span><span class="item-ko">범어사 수선사 방함록 서문 <span class="item-hanja">梵魚寺修禪社芳啣序</span></span></a></li>
+        <li><a class="item-link" href="#G09-008-0000"><span class="item-code">G09-008-0000</span><span class="item-ko">《정법안장》의 서문 <span class="item-hanja">正法眼藏序</span></span></a></li>
+        <li><a class="item-link" href="#G09-009-0000"><span class="item-code">G09-009-0000</span><span class="item-ko">수선사 방함인 <span class="item-hanja">修禪社芳啣引</span></span></a></li>
+        <li><a class="item-link" href="#G09-010-0000"><span class="item-code">G09-010-0000</span><span class="item-ko">범어사에 선사계의를 설치한 데 대한 서문 <span class="item-hanja">梵魚寺設禪社契誼序</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/09-문/09011-범어사총섭방함록" target="_blank"><span class="item-code">G09-011-0000</span><span class="item-ko">범어사 총섭방함록의 서문 <span class="item-hanja">梵魚寺總攝芳啣錄序</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10 行狀 -->
+  <div class="section" id="sec-10">
+    <button class="section-header" onclick="toggle('sec-10')">
+      <span class="section-num">10</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">行狀</span>
+        <span class="section-ko">— 행장</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/10-행장/10001-취은화상행장" target="_blank"><span class="item-code">10-001-0000</span><span class="item-ko">취은 화상 행장 <span class="item-hanja">取隱和尙行狀</span></span></a></li>
+        <li><a class="item-link" href="#10-002-0000"><span class="item-code">10-002-0000</span><span class="item-ko">서룡 화상 행장 <span class="item-hanja">瑞龍和尙行狀</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/10-행장/10003-용은대사-행장" target="_blank"><span class="item-code">10-003-0000</span><span class="item-ko">용은 대사 행장 <span class="item-hanja">龍隱大師行狀</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11 한글가사 -->
+  <div class="section" id="sec-11">
+    <button class="section-header" onclick="toggle('sec-11')">
+      <span class="section-num">11</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">한글가사</span>
+        <span class="section-ko"></span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/11-한글가사/11001-참선곡" target="_blank"><span class="item-code">11-001-0000</span><span class="item-ko">참선곡 <span class="item-hanja">叅禪曲</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/11-한글가사/11002-가가가음" target="_blank"><span class="item-code">11-002-0000</span><span class="item-ko">가가가음 <span class="item-hanja">可歌可吟</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/11-한글가사/11003-중노릇하는-법" target="_blank"><span class="item-code">11-003-0000</span><span class="item-ko">중노릇하는 법</span></a></li>
+        <li><a class="item-link" href="#11-004-0000"><span class="item-code">11-004-0000</span><span class="item-ko">법문곡</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 12 附錄 -->
+  <div class="section" id="sec-12">
+    <button class="section-header" onclick="toggle('sec-12')">
+      <span class="section-num">12</span>
+      <div class="section-title-wrap">
+        <span class="section-hanja">附錄</span>
+        <span class="section-ko">— 부록</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="section-body">
+      <ul class="item-list">
+        <li><a class="item-link" href="#12-001-0000"><span class="item-code">12-001-0000</span><span class="item-ko">경허 선사 추모송 3수 <span class="item-hanja">鏡虛禪師追慕頌 三絕</span></span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/12-부록/경허선사일대기" target="_blank"><span class="item-code">12-002-0000</span><span class="item-ko">경허 선사 일대기</span></a></li>
+        <li><a class="item-link" href="https://www.mirror-moon.org/문헌집성/경허선사-문헌/12-부록/12003-삼장정통선종중흥무애자재경허당성우대선사비명" target="_blank"><span class="item-code">12-003-0000</span><span class="item-ko">삼장정통선종중흥무애자재경허당성우대선사비명</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-deco">◆</div>
+</div>
+
+<script>
+  function toggle(id) {
+    const section = document.getElementById(id);
+    const isOpen = section.classList.contains('open');
+
+    document.querySelectorAll('.section.open').forEach(s => s.classList.remove('open'));
+
+    if (!isOpen) {
+      section.classList.add('open');
+    }
+
+    // 전체보기 버튼 상태 업데이트
+    const allOpen = document.querySelectorAll('.section').length === document.querySelectorAll('.section.open').length;
+    document.getElementById('btnAll').classList.toggle('active', allOpen);
+  }
+
+  function toggleAll() {
+    const btn = document.getElementById('btnAll');
+    const sections = document.querySelectorAll('.section');
+    const allOpen = [...sections].every(s => s.classList.contains('open'));
+
+    if (allOpen) {
+      sections.forEach(s => s.classList.remove('open'));
+      btn.textContent = '전체 보기';
+      btn.classList.remove('active');
+    } else {
+      sections.forEach(s => s.classList.add('open'));
+      btn.textContent = '전체 닫기';
+      btn.classList.add('active');
+    }
+  }
+</script>
+
+</body>
+</html>
